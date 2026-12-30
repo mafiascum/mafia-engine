@@ -13,12 +13,4 @@ pub trait VoteCountEvent: Serialize + DeserializeOwned {
     const VERSION: u16 = 1;
 
     fn process(&self, vc: &mut CalculatedVoteCount);
-
-    fn to_json(&self) -> serde_json::Result<String> {
-        serde_json::to_string(self)
-    }
-
-    fn from_json(json: &str) -> serde_json::Result<Self> {
-        serde_json::from_str(json)
-    }
 }
