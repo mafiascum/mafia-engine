@@ -1,5 +1,7 @@
-use axum::{Router, routing::get};
+use axum::Router;
 use tokio::net::TcpListener;
+
+mod routes;
 
 fn main() -> std::io::Result<()> {
     dotenv::dotenv().ok();
@@ -8,12 +10,8 @@ fn main() -> std::io::Result<()> {
 
 #[tokio::main]
 async fn serve() -> std::io::Result<()> {
-    let app = Router::new().route("/", get(test_endpoint));
+    let app = Router::new().merge(routes::router());
     let listener = TcpListener::bind("0.0.0.0:3000").await?;
     println!("Listening on 0.0.0.0:3000");
     axum::serve(listener, app).await
-}
-
-async fn test_endpoint() -> &'static str {
-    "Wow"
 }
