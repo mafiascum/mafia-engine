@@ -1,6 +1,7 @@
 use axum::Router;
 use tokio::net::TcpListener;
 
+mod config;
 mod engine;
 mod routes;
 
@@ -23,7 +24,8 @@ fn main() -> std::io::Result<()> {
 #[tokio::main]
 async fn serve() -> std::io::Result<()> {
     let app = Router::new().merge(routes::router());
-    let listener = TcpListener::bind("0.0.0.0:3000").await?;
-    println!("Listening on 0.0.0.0:3000");
+    let address = format!("0.0.0.0:{}", config::CONFIG.port);
+    let listener = TcpListener::bind(address.clone()).await?;
+    println!("Listening on {address}");
     axum::serve(listener, app).await
 }
