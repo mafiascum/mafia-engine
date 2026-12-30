@@ -1,0 +1,10 @@
+pub mod day_set;
+pub mod game_majority;
+pub mod game_vote_locking;
+pub mod game_vote_skipping;
+pub mod player_add;
+pub mod player_change_vote_ability;
+pub mod player_change_vote_weight;
+pub mod player_living_status;
+pub mod player_unvote;
+pub mod player_vote;
