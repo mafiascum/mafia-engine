@@ -1,13 +1,13 @@
-use crate::{engine::Engine, routes::state::AppState};
+use crate::{engine::Engine, models::Database, routes::state::AppState};
 use axum::{Router, http::StatusCode, response::IntoResponse, routing::get};
 use std::sync::Arc;
 
 pub mod games;
 pub mod state;
 
-pub fn router() -> Router {
+pub fn router(database: Database) -> Router {
     let engine = Engine::new();
-    let state: AppState = Arc::new(state::State { engine });
+    let state: AppState = Arc::new(state::State { engine, database });
     Router::new()
         .nest("/games", games::router())
         .route("/healthcheck", get(healthcheck))

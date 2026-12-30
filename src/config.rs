@@ -1,14 +1,13 @@
-use std::{env, sync::LazyLock};
-
-pub static CONFIG: LazyLock<Config> = LazyLock::new(Config::load);
+use anyhow::{Context, Result};
+use std::env;
 
 pub struct Config {
-    pub port: String,
+    pub database_url: String,
 }
 
 impl Config {
-    pub fn load() -> Self {
-        let port = env::var("PORT").unwrap_or_else(|_| "3000".into());
-        Self { port }
+    pub fn load() -> Result<Self> {
+        let database_url = env::var("DATABASE_URL").context("DATABASE_URL is required")?;
+        Ok(Self { database_url })
     }
 }
